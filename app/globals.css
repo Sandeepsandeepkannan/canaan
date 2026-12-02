@@ -1,26 +1,180 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fffdfb;
+  --foreground: #1f1616;
+  --card: #ffffff;
+  --card-foreground: #1f1616;
+  --popover: #ffffff;
+  --popover-foreground: #1f1616;
+  --primary: #550000;
+  --primary-foreground: #ffffff;
+  --secondary: #f8f1eb;
+  --secondary-foreground: #550000;
+  --muted: #f5eee8;
+  --muted-foreground: #6b5656;
+  --accent: #165b35;
+  --accent-foreground: #ffffff;
+  --gold: #d4af37;
+  --border: #eadfd7;
+  --input: #e5d8cf;
+  --ring: #550000;
+  --radius: 0.75rem;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-maroon: #550000;
+  --color-maroon-dark: #3d0000;
+  --color-maroon-light: #761111;
+  --color-christmas-green: #165b35;
+  --color-christmas-gold: #d4af37;
+  --color-ivory: #fffdfb;
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #fffdfb;
+  color: #1f1616;
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Smooth entrance & festive float animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroArtworkIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes gentleFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes cartPop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeInUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-art {
+  animation: heroArtworkIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 6s ease-in-out infinite;
+}
+
+.animate-cart-pop {
+  animation: cartPop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes marqueeRtl {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+.animate-marquee-rtl {
+  animation: marqueeRtl 32s linear infinite;
+  will-change: transform;
+}
+
+.animate-reviews-rtl {
+  animation: marqueeRtl 40s linear infinite;
+  will-change: transform;
+}
+
+.marquee-pause-group:hover .animate-marquee-rtl,
+.marquee-pause-group:hover .animate-reviews-rtl,
+.marquee-paused .animate-reviews-rtl {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #fffdfb;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d8c6bc;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #550000;
 }
